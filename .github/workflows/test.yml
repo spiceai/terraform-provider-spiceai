@@ -27,10 +27,11 @@ jobs:
         with:
           go-version-file: 'go.mod'
           cache: true
-      - run: go mod download
       # Fail if go.mod or go.sum is stale (`go mod tidy -diff`), or if a
       # downloaded module does not match its go.sum hash (`go mod verify`).
       # Check the root module and the tools module that `make generate` uses.
+      # Run before `go mod download`, which can add missing go.sum entries
+      # and hide a stale committed go.sum.
       - name: Verify go.mod and go.sum
         run: |
           for dir in . tools; do
@@ -38,6 +39,7 @@ jobs:
             (cd "${dir}" && go mod tidy -diff && go mod verify)
             echo "::endgroup::"
           done
+      - run: go mod download
       - run: go build -v .
       - name: Run linters
         uses: golangci/golangci-lint-action@ba0d7d2ec06a0ea1cb5fa41b2e4a3ab91d21278a # v9.3.0
