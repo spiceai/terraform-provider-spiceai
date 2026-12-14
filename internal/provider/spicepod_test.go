@@ -125,11 +125,11 @@ kind: Spicepod
 name: terraform-test-app
 datasets:
   - name: test_dataset
-    from: s3://spiceai-demo-datasets/taxi_trips/2024/
+    from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
     params:
       file_format: parquet`
 
-	jsonInput := `{"datasets":[{"from":"s3://spiceai-demo-datasets/taxi_trips/2024/","name":"test_dataset","params":{"file_format":"parquet"}}],"kind":"Spicepod","name":"terraform-test-app","version":"v1"}`
+	jsonInput := `{"datasets":[{"from":"s3://spice-datasets-gjezag77s0hu/taxi_trips/","name":"test_dataset","params":{"file_format":"parquet"}}],"kind":"Spicepod","name":"terraform-test-app","version":"v1"}`
 
 	yamlNormalized := normalizeSpicepodToJSON(yamlInput)
 	jsonNormalized := normalizeSpicepodToJSON(jsonInput)
@@ -271,13 +271,13 @@ name: terraform-test-app
 
 datasets:
   - name: test_dataset
-    from: s3://spiceai-demo-datasets/taxi_trips/2024/
+    from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
     params:
       file_format: parquet
 `)}
 
 	// API returns JSON
-	apiJSON := SpicepodStringValue{StringValue: types.StringValue(`{"datasets":[{"from":"s3://spiceai-demo-datasets/taxi_trips/2024/","name":"test_dataset","params":{"file_format":"parquet"}}],"kind":"Spicepod","name":"terraform-test-app","version":"v1"}`)}
+	apiJSON := SpicepodStringValue{StringValue: types.StringValue(`{"datasets":[{"from":"s3://spice-datasets-gjezag77s0hu/taxi_trips/","name":"test_dataset","params":{"file_format":"parquet"}}],"kind":"Spicepod","name":"terraform-test-app","version":"v1"}`)}
 
 	// They should be semantically equal
 	equal, diags := userYAML.StringSemanticEquals(ctx, apiJSON)

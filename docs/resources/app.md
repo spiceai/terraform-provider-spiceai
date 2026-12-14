@@ -20,7 +20,7 @@ description: |-
       name: my-app
       datasets:
         - name: taxi_trips
-          from: s3://spiceai-demo-datasets/taxi_trips/2024/
+          from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
           params:
             file_format: parquet
     YAML
@@ -57,7 +57,7 @@ resource "spiceai_app" "example" {
     name: my-app
     datasets:
       - name: taxi_trips
-        from: s3://spiceai-demo-datasets/taxi_trips/2024/
+        from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
         params:
           file_format: parquet
   YAML
@@ -97,7 +97,7 @@ resource "spiceai_app" "full" {
     name: my-full-app
     datasets:
       - name: taxi_trips
-        from: s3://spiceai-demo-datasets/taxi_trips/2024/
+        from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
         params:
           file_format: parquet
     models:
