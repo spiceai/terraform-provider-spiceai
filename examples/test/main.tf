@@ -33,7 +33,7 @@ provider "spiceai" {
 #   #   name: terraform-test-app
 #   #   datasets:
 #   #     - name: test_dataset
-#   #       from: s3://spice-datasets-gjezag77s0hu/taxi_trips/
+#   #       from: s3://spice-datasets-gjezag77s0hu/taxi_trips/2024/
 #   #       params:
 #   #         file_format: parquet
 #   # YAML
